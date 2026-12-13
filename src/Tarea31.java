@@ -29,9 +29,8 @@ public class Tarea31 {
                 .build();
 
 
-
         try {
-            HttpResponse<Path> respuesta = envio.send(creacion, HttpResponse.BodyHandlers.ofFile(fichero));
+            HttpResponse<String> respuesta = envio.send(creacion, HttpResponse.BodyHandlers.ofString());
 
             int codigo = respuesta.statusCode();
             System.out.println("Estado: " + codigo);
@@ -46,10 +45,10 @@ public class Tarea31 {
                 System.out.println("Estado: Error del servidor");
             }
 
-            System.out.println("Nº caracteres de la respuesta: " + Files.readString(respuesta.body()).length());
+            System.out.println("Nº caracteres de la respuesta: " + respuesta.body().length());
 
-            if (codigo != 200) {
-                Files.deleteIfExists(fichero);
+            if (codigo == 200) {
+                Files.writeString(fichero, respuesta.body());
             }
 
         } catch (IllegalArgumentException e) {
@@ -60,6 +59,6 @@ public class Tarea31 {
             System.out.println("[ERROR] No se pudo establecer una conexión");
         } catch (InterruptedException e) {
             System.out.println("[ERROR] La petición fue interrumpida");
-    }
         }
+    }
 }
