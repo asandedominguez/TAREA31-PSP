@@ -22,14 +22,13 @@ public class Tarea31 {
         System.out.println("Dame una url: ");
         String url = scanner.nextLine();
 
-        HttpRequest creacion = HttpRequest.newBuilder()
-                .uri(URI.create(url))
-                .GET()
-                .timeout(Duration.ofSeconds(4))
-                .build();
-
-
         try {
+            HttpRequest creacion = HttpRequest.newBuilder()
+                    .uri(URI.create(url))
+                    .GET()
+                    .timeout(Duration.ofSeconds(4))
+                    .build();
+
             HttpResponse<String> respuesta = envio.send(creacion, HttpResponse.BodyHandlers.ofString());
 
             int codigo = respuesta.statusCode();
