@@ -1,8 +1,10 @@
 import java.io.File;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
@@ -50,8 +52,14 @@ public class Tarea31 {
                 Files.deleteIfExists(fichero);
             }
 
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
+        } catch (IllegalArgumentException e) {
+            System.out.println("[ERROR] La url no tiene el formato correcto");
+        } catch (HttpTimeoutException e) {
+            System.out.println("[ERROR] Se ha terminado el tiempo de espera");
+        } catch (IOException e) {
+            System.out.println("[ERROR] No se pudo establecer una conexión");
+        } catch (InterruptedException e) {
+            System.out.println("[ERROR] La petición fue interrumpida");
     }
+        }
 }
