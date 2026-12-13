@@ -1,13 +1,17 @@
+import java.io.File;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
 import java.util.Scanner;
 
 public class Tarea31 {
     public static void main (String[] args) {
+        Path fichero = Path.of("pagina.html");
 
         HttpClient envio = HttpClient.newHttpClient();
 
@@ -25,9 +29,27 @@ public class Tarea31 {
 
 
         try {
-            HttpResponse<String> respuesta = envio.send(creacion, HttpResponse.BodyHandlers.ofString());
-            System.out.println("Estado: " + respuesta.statusCode());
-            System.out.println("Nº caracteres de la respuesta: " + respuesta.body().length());
+            HttpResponse<Path> respuesta = envio.send(creacion, HttpResponse.BodyHandlers.ofFile(fichero));
+
+            int codigo = respuesta.statusCode();
+            System.out.println("Estado: " + codigo);
+
+            if (codigo >= 200 && codigo < 300) {
+                System.out.println("Estado: Éxito");
+            } else if (codigo >= 300 && codigo < 400) {
+                System.out.println("Estado: Redirección");
+            } else if (codigo >= 400 && codigo < 500) {
+                System.out.println("Estado: Error del cliente");
+            } else if (codigo >= 500 && codigo < 600) {
+                System.out.println("Estado: Error del servidor");
+            }
+
+            System.out.println("Nº caracteres de la respuesta: " + Files.readString(respuesta.body()).length());
+
+            if (codigo != 200) {
+                Files.deleteIfExists(fichero);
+            }
+
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
